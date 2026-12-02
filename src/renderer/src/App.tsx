@@ -224,7 +224,6 @@ export default function App(): JSX.Element {
   }, [handleDigit, handleReset, handleStart, handleTogglePin, isEditing, isSettingsOpen, timer])
 
   const isMac = typeof navigator !== 'undefined' && /mac/i.test(navigator.userAgent)
-  const isWin = typeof navigator !== 'undefined' && /win/i.test(navigator.userAgent)
 
   const parsedEdit = parseDigits(keypadDigits)
   const canStart = parsedEdit.ms > 0
@@ -244,32 +243,39 @@ export default function App(): JSX.Element {
         <span className="header-title" style={{ marginLeft: isMac ? 'var(--space-6)' : '0' }}>
           Countdown
         </span>
-        <div className="header-actions" style={{ marginRight: isWin ? '140px' : '0' }}>
-          <button
-            type="button"
-            onClick={() => setIsSettingsOpen((open) => !open)}
-            className="header-button no-drag"
-            disabled={timer.status !== 'idle'}
-            aria-pressed={isSettingsOpen}
-            aria-label="Settings"
-          >
-            Settings
-          </button>
-          <button
-            type="button"
-            onClick={handleTogglePin}
-            className={`pin-button no-drag${isPinned ? ' is-pinned' : ''}`}
-            aria-pressed={isPinned}
-            aria-label={isPinned ? 'Always on top: on' : 'Always on top: off'}
-          >
-            {isPinned ? 'Pinned' : 'Pin'}
-          </button>
-        </div>
       </header>
 
       <main
         className={`stage${showKeypad ? ' keypad-visible' : ''}${isSettingsOpen ? ' settings-open' : ''}`}
       >
+        <div className="header-actions">
+          <button
+            type="button"
+            onClick={handleTogglePin}
+            className={`window-icon-button no-drag${isPinned ? ' is-pinned' : ''}`}
+            aria-pressed={isPinned}
+            aria-label={isPinned ? 'Always on top: on' : 'Always on top: off'}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 3h6l-1 6 4 4H6l4-4-1-6Z" />
+              <path d="M12 13v7" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            onClick={() => setIsSettingsOpen((open) => !open)}
+            className="window-icon-button no-drag"
+            disabled={timer.status !== 'idle'}
+            aria-pressed={isSettingsOpen}
+            aria-label="Settings"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m9.5 3-.6 2.1-1.7 1L5 5.6 2.6 9.8l1.7 1.4v1.6l-1.7 1.4L5 18.4l2.2-.5 1.7 1 .6 2.1h5l.6-2.1 1.7-1 2.2.5 2.4-4.2-1.7-1.4v-1.6l1.7-1.4L19 5.6l-2.2.5-1.7-1L14.5 3h-5Z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </button>
+        </div>
+
         <div className="ring-stage">
           <ProgressRing
             progress={timer.progress}
