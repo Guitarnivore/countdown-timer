@@ -230,6 +230,7 @@ export default function App(): JSX.Element {
   const canStart = parsedEdit.ms > 0
 
   const showKeypad = timer.status === 'idle'
+  const showInlineControls = timer.status === 'running' || timer.status === 'paused'
 
   useEffect(() => {
     void window.api.setKeypadMode(showKeypad).catch((error: unknown) => {
@@ -275,19 +276,41 @@ export default function App(): JSX.Element {
             isUrgent={timer.isUrgent}
             isFinished={timer.isFinished}
           />
-          <Display
-            formattedTime={timer.formattedTime}
-            status={timer.status}
-            isUrgent={timer.isUrgent}
-            isFinished={timer.isFinished}
-            isEditing={isEditing}
-            editDigits={keypadDigits}
-            onStartEdit={() => {
-              if (timer.status === 'idle') {
-                setIsEditing(true)
-              }
-            }}
-          />
+          {showInlineControls ? (
+            <Controls
+              className="inline-controls"
+              status={timer.status}
+              canStart={canStart}
+              onStart={handleStart}
+              onPause={timer.pause}
+              onResume={timer.resume}
+              onReset={handleReset}
+              onRestart={timer.restart}
+            >
+              <Display
+                formattedTime={timer.formattedTime}
+                status={timer.status}
+                isUrgent={timer.isUrgent}
+                isFinished={timer.isFinished}
+                isEditing={isEditing}
+                editDigits={keypadDigits}
+              />
+            </Controls>
+          ) : (
+            <Display
+              formattedTime={timer.formattedTime}
+              status={timer.status}
+              isUrgent={timer.isUrgent}
+              isFinished={timer.isFinished}
+              isEditing={isEditing}
+              editDigits={keypadDigits}
+              onStartEdit={() => {
+                if (timer.status === 'idle') {
+                  setIsEditing(true)
+                }
+              }}
+            />
+          )}
         </div>
 
         <ProgressBar
@@ -311,26 +334,30 @@ export default function App(): JSX.Element {
           </div>
         ) : null}
 
-        <Controls
-          status={timer.status}
-          canStart={canStart}
-          onStart={handleStart}
-          onPause={timer.pause}
-          onResume={timer.resume}
-          onReset={handleReset}
-          onRestart={timer.restart}
-        />
+        {!showInlineControls ? (
+          <>
+            <Controls
+              status={timer.status}
+              canStart={canStart}
+              onStart={handleStart}
+              onPause={timer.pause}
+              onResume={timer.resume}
+              onReset={handleReset}
+              onRestart={timer.restart}
+            />
 
-        <Controls
-          className="tiny-controls-strip"
-          status={timer.status}
-          canStart={canStart}
-          onStart={handleStart}
-          onPause={timer.pause}
-          onResume={timer.resume}
-          onReset={handleReset}
-          onRestart={timer.restart}
-        />
+            <Controls
+              className="tiny-controls-strip"
+              status={timer.status}
+              canStart={canStart}
+              onStart={handleStart}
+              onPause={timer.pause}
+              onResume={timer.resume}
+              onReset={handleReset}
+              onRestart={timer.restart}
+            />
+          </>
+        ) : null}
       </main>
       <p className="visually-hidden" aria-live="polite" aria-atomic="true">
         {announcement}

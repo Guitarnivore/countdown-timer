@@ -390,6 +390,49 @@
   outline-offset: 2px;
 }
 
+.inline-controls {
+  --active-control-size: clamp(32px, 12cqh, 48px);
+  display: flex;
+  align-items: center;
+  gap: clamp(var(--space-1), 2cqh, var(--space-2));
+  width: max-content;
+  max-width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.inline-controls .display-container {
+  container-type: normal;
+  width: max-content;
+  height: 100%;
+}
+
+.icon-button {
+  width: var(--active-control-size);
+  min-width: var(--active-control-size);
+  height: var(--active-control-size);
+  min-height: var(--active-control-size);
+  padding: var(--space-1);
+  border-color: transparent;
+  background-color: transparent;
+  color: var(--ink-muted);
+}
+
+.icon-button:hover:not(:disabled) {
+  border-color: transparent;
+  color: var(--accent);
+}
+
+.icon-button svg {
+  width: 58%;
+  height: 58%;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
 /* Tiny mode hover overlay */
 .tiny-controls-strip {
   display: none;
@@ -512,6 +555,10 @@
     height: 90%;
   }
 
+  .inline-controls {
+    gap: var(--space-1);
+  }
+
   .digits {
     font-size: min(calc(96cqw / (var(--chars) * 0.62)), 62cqh);
   }
@@ -625,6 +672,10 @@
     font-size: min(calc(100cqw / (var(--chars) * 0.62)), 62cqh);
   }
 
+  .stage:not(.keypad-visible) .inline-controls .digits {
+    font-size: min(calc(82cqw / (var(--chars) * 0.62)), 62cqh);
+  }
+
   .stage:not(.keypad-visible) .progress-bar-track {
     display: block;
     width: 75%;
@@ -635,6 +686,19 @@
 }
 
 @container window-size (orientation: portrait) {
+  .stage:not(.keypad-visible) .inline-controls .digits {
+    font-size: min(
+      calc(
+        (
+            min(85cqw, 70cqh) - var(--active-control-size) - var(--active-control-size) -
+              var(--space-2) - var(--space-2)
+          ) /
+          (var(--chars) * 0.62)
+      ),
+      50cqh
+    );
+  }
+
   .stage:not(.keypad-visible) .ring-stage {
     width: min(85cqw, 70cqh);
     height: auto;
